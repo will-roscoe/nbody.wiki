@@ -1,3 +1,5 @@
+<h1 style="text-align: center;"><code>nBody</code> Scientific Modelling Project v1.4</h1>
+
 The goal of this project is to efficiently simulate the gravitational and kinetic interactions between physical objects and display them in a user friendly interface. The usage of this project is Object Oriented and mean't to be flexible and easy to use.
 
 >### Required Packages:
