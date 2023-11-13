@@ -1,7 +1,8 @@
-## The `horizons_query()` Function
+
 
 I have implemented part of the `astroquery` module to easily make simulations of objects on the JPL Horizons System, using `GET`/`POST` URL encoded requests. I have restricted the inputs to standardise the output for use in this project, but you should be able to get any body listed on the JPL Horizons System fairly easily.
-
+## `horizons_query()`
+Returns attributes from a single search query, i.e, 'Sun'.
  ### Parameters
   *  `searchquery` (`str`) - object ID or identifiable name of object, ie, `'Sun'`.
   *  `observer` (`str`) - observer position ID. see JPL Horizons Manual for more info, default is `'0'` (Sun/Solar System Barycentric Centre). It is best to make this the reference object of your system.
