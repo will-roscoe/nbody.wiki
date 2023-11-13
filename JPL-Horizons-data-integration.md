@@ -1,4 +1,4 @@
-# The `horizons_query()` Function
+## The `horizons_query()` Function
 
 I have implemented part of the `astroquery` module to easily make simulations of objects on the JPL Horizons System, using `GET`/`POST` URL encoded requests. I have restricted the inputs to standardise the output for use in this project, but you should be able to get any body listed on the JPL Horizons System fairly easily.
 
@@ -14,8 +14,8 @@ In the case that the `searchquery` returns multiple unique objects, a list of ob
  ### Returns
  * This function will return a `Body` instance with the attributes of the queried object by default.
 
- ### `horizons_batch()`
- `horizons_batch` is a function that makes it easy to iterate over multiple objects using the same constants and return an iterable containing the result. Has the exact same arguments as `horizons_query()` except the input queries should be an iterable of `str` objects.
+## `horizons_batch()`
+`horizons_batch` is a function that makes it easy to iterate over multiple objects using the same constants and return an iterable containing the result. Has the exact same arguments as `horizons_query()` except the input queries should be an iterable of `str` objects.
 
 ## Examples:
 
