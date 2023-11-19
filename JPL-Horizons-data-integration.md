@@ -1,7 +1,9 @@
+
+I have implemented part of the `astroquery` module to easily make simulations of objects on the JPL Horizons System, using `GET`/`POST` URL encoded requests. I have restricted the inputs to standardise the output for use in this project, but you should be able to get any body listed on the JPL Horizons System fairly easily.
+
 > [!NOTE]
 > This page of the wiki is completely up to date.
 
-I have implemented part of the `astroquery` module to easily make simulations of objects on the JPL Horizons System, using `GET`/`POST` URL encoded requests. I have restricted the inputs to standardise the output for use in this project, but you should be able to get any body listed on the JPL Horizons System fairly easily.
 ## `horizons_query()`
 Returns attributes from a single search query, i.e, 'Sun'.
  ### Parameters
@@ -11,7 +13,8 @@ Returns attributes from a single search query, i.e, 'Sun'.
  * `num_type` (`type`) - type of numerical to output information in, if needing high accuracy. Default is `float`.
  * `return_type` (`str`) how to output the result, either as a `dict` (`'dict'`), `Body` (`'body'`) or printing the result (`'print'`).
 
-In the case that the `searchquery` returns multiple unique objects, a list of objects should be outputted where you should enter the ID of your chosen object into the function instead.
+> [!TIP]
+>In the case that the `searchquery` returns multiple unique objects, a list of objects should be outputted where you should enter the ID of your chosen object into the function instead.
 
  ### Returns
  * This function will return a `Body` instance with the attributes of the queried object by default.
@@ -26,10 +29,12 @@ In the case that the `searchquery` returns multiple unique objects, a list of ob
 bodies = list(horizons_query(obj_id) for obj_id in (
                 '10','199','299','399','499','599','699','799','899'))
 ```
-this could actually be made more concise:
-```python
-bodies = horizons_batch(['10','199','299','399','499','599','699','799','899'])
-```
+> [!TIP]
+>this could actually be made more concise:
+>```python
+>bodies = horizons_batch(['10','199','299','399','499','599','699','799','899'])
+>```
+
 >```python
 >print(bodies)
 >```
@@ -78,4 +83,6 @@ Returns:
 >***********
 >Query Date: 2023-11-03
 >```
-> Note that if you were to choose ''Pluto Barycenter'`, this would raise an exception as the function would not be able to find the mass or radius as a barycenter is not a physical object. 
+
+> [!IMPORTANT]
+> If you were to choose ''Pluto Barycenter'`, this would raise an exception as the function would not be able to find the mass or radius as a barycenter is not a physical object. 
