@@ -1,7 +1,8 @@
 <h1 style="text-align: center;"><code>nBody</code> Macroscopic Physics Simulation</h1>
 
 The goal of this project is to efficiently simulate the gravitational and kinetic interactions between physical objects and display them in a user friendly interface. The usage of this project is Object Oriented and mean't to be flexible and easy to use.
-
+> [!WARNING]
+> This Wiki is not regularly updated. this page was last checked for accuracy on **14th Nov 2023**.
 ----
 ### Required Packages:
 
