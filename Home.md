@@ -6,17 +6,19 @@ The goal of this project is to efficiently simulate the gravitational and kineti
 ----
 ### Required Packages:
 
-`math`, `re`, `datetime`, `decimal`, `multiprocessing` (Built in)
+`math`, `re`, `datetime`, `decimal` (Built in)
 
 `tqdm`, `numpy`, `matplotlib`, `cycler`, `astroquery`, `astropy`
  
 `scipy` is recommended but optional.
 
 ----
+>[!CAUTION]
+> Known Outdated Information
 ## Overview
 There are 3 main objects which a user would interact with while creating a simulation, these are:
 *  ### [**`Body`**]() : Representation of a physical object
-*  ### [**`PhysEngine`**]() : Representation of a system of `Body` objects and comuputes the physics.
+*  ### [**`Engine`**]() : Representation of a system of `Body` objects and comuputes the physics.
 *  ### [**`Simulation`**]() : Controls the output and the runtime of a `PhysEngine` object.
 
 <h2> A typical script to simulate a box with 4 balls:</h2>
