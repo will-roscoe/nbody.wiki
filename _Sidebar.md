@@ -5,7 +5,7 @@
 ### [JPL Horizons data integration](https://github.com/will-roscoe/phys-ug/wiki/JPL-Horizons-data-integration)
    *  [Examples](https://github.com/will-roscoe/phys-ug/wiki/JPL-Horizons-data-integration#examples)
 ----
-### [nbody.base](https://github.com/will-roscoe/nbody/wiki/Base-Structures)
+### [nbody.base: Base Structures](https://github.com/will-roscoe/nbody/wiki/Base-Structures)
    * [base.Variable](https://github.com/will-roscoe/nbody/wiki/Base-Structures#basevariableinit_var-identityvariable-unitsnone)
    * [base.HistoricVariable](https://github.com/will-roscoe/nbody/wiki/Base-Structures#basehistoricvariableinit_varidentityhistoricvariableunitsnone)
    * [base.Vector](https://github.com/will-roscoe/nbody/wiki/Base-Structures#basevectorlinonexnoneynoneznone)
