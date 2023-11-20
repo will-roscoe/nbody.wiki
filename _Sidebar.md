@@ -1,11 +1,11 @@
-### [Nbody: Macroscopic Physics Simulation](https://github.com/will-roscoe/phys-ug/wiki)
+## [Nbody: Macroscopic Physics Simulation](https://github.com/will-roscoe/phys-ug/wiki)
 ----
-*  [Dependencies](https://github.com/will-roscoe/phys-ug/wiki#required-packages)
+### [Dependencies](https://github.com/will-roscoe/phys-ug/wiki#required-packages)
 ----
-*  [JPL Horizons data integration](https://github.com/will-roscoe/phys-ug/wiki/JPL-Horizons-data-integration)
+### [JPL Horizons data integration](https://github.com/will-roscoe/phys-ug/wiki/JPL-Horizons-data-integration)
     *  [Examples](https://github.com/will-roscoe/phys-ug/wiki/JPL-Horizons-data-integration#examples)
 ----
-* [nbody.base](https://github.com/will-roscoe/nbody/wiki/Base-Structures)
+### [nbody.base](https://github.com/will-roscoe/nbody/wiki/Base-Structures)
    * [base.Variable](https://github.com/will-roscoe/nbody/wiki/Base-Structures#basevariableinit_var-identityvariable-unitsnone)
    * [base.HistoricVariable](https://github.com/will-roscoe/nbody/wiki/Base-Structures#basehistoricvariableinit_varidentityhistoricvariableunitsnone)
    * [base.Vector](https://github.com/will-roscoe/nbody/wiki/Base-Structures#basevectorlinonexnoneynoneznone)
