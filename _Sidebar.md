@@ -3,7 +3,7 @@
 ### [Dependencies](https://github.com/will-roscoe/phys-ug/wiki#required-packages)
 ----
 ### [JPL Horizons data integration](https://github.com/will-roscoe/phys-ug/wiki/JPL-Horizons-data-integration)
-    *  [Examples](https://github.com/will-roscoe/phys-ug/wiki/JPL-Horizons-data-integration#examples)
+   *  [Examples](https://github.com/will-roscoe/phys-ug/wiki/JPL-Horizons-data-integration#examples)
 ----
 ### [nbody.base](https://github.com/will-roscoe/nbody/wiki/Base-Structures)
    * [base.Variable](https://github.com/will-roscoe/nbody/wiki/Base-Structures#basevariableinit_var-identityvariable-unitsnone)
