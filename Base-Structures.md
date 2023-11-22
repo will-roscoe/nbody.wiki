@@ -47,7 +47,7 @@ HistoricVariable <|-- Variable: subclass of Variable
 Body <.. HistoricVector: instances @ pos, vel, acc
 Body <.. Variable: instances @ mass, radius 
 ```
-Above is a figure visualising how the structure of the `core` class `Body` is formed from objects in this module. Each `base.HistoricVector` instance in `core.Body` represents a kinematic value describing the trajectory of the `Body`.
+Above is a figure visualising how the structure of the `core` class [`Body`](https://github.com/will-roscoe/nbody/wiki/Core-Structures#corebodymassinit_posinit_vel000radius0bounce0999colornoneidentitynone) is formed from objects in this module. Each `base.HistoricVector` instance in `core.Body` represents a kinematic value describing the trajectory of the `Body`.
 
 Each `base.HistoricVector` instance is effectively comprised of 3 `base.HistoricVariable` instances, representing the components of the vector. The classes have solely been built for use in a 3D instance, but you may be able to use 2 dimensions inefficiently.
 
@@ -60,7 +60,7 @@ Basic single valued object with the ability to have an identity and units. Integ
 ### Attributes:
 |Attribute| Type| Description|
 |---|---|---|
-| `self.record` | `base.NumType` | stores the x-component of the vector. |
+| `self.record` | [`base.NumType`](https://github.com/will-roscoe/nbody/wiki/Base-Structures#custom-type-definitions) | stores the x-component of the vector. |
 | `self.identity` | `str` | identifier |
 | `self.units` | `str` |units of the variable |
 ### Usage
@@ -106,9 +106,9 @@ Object representing a 3-vector.  Has the ability to have an identity and units, 
 ### Attributes:
 |Attribute| Type| Description|
 |---|---|---|
-| `self.X` | `base.NumType` | stores the x-component of the vector. |
-| `self.Y` | `base.NumType` | stores the y-component of the vector. |
-| `self.Z` | `base.NumType` | stores the z-component of the vector. |
+| `self.X` | [`base.NumType`](https://github.com/will-roscoe/nbody/wiki/Base-Structures#custom-type-definitions) | stores the x-component of the vector. |
+| `self.Y` | [`base.NumType`](https://github.com/will-roscoe/nbody/wiki/Base-Structures#custom-type-definitions) | stores the y-component of the vector. |
+| `self.Z` | [`base.NumType`](https://github.com/will-roscoe/nbody/wiki/Base-Structures#custom-type-definitions) | stores the z-component of the vector. |
 | `self.identity` | `str` | identifier |
 | `self.units` | `str` |units of the vector components (homogenous across all components) |
 ### Usage
@@ -119,13 +119,13 @@ Object representing a 3-vector.  Has the ability to have an identity and units, 
        * `2` --> z component.
 #### `magnitude()`
 
-   - Returns the magnitude (length) of the vector as a `base.NumType` object.
+   - Returns the magnitude (length) of the vector as a [`base.NumType`](https://github.com/will-roscoe/nbody/wiki/Base-Structures#custom-type-definitions) object.
 #### `unit()`
    - Returns the unit vector of the vector as a `base.Vector` object.
 
 #### `cross(other)`
    - Returns the cross product of the vector and `other` as a `base.Vector` object.
-       * `other` must be an iterable object of length 3 or `base.VectorType` object.
+       * `other` must be an iterable object of length 3 or [`base.VectorType`](https://github.com/will-roscoe/nbody/wiki/Base-Structures#custom-type-definitions) object.
 ### Indexing
    - Does not support Numerical indexing.
 | Index | Returns|
@@ -210,7 +210,7 @@ Subclass of `base.Vector`. returns a `Vector`-similar instance with value `(0,0,
   - Returns an 'opened' version of `obj`, i.e, it will return an instance of `obj` as a base python class or otherwise return obj as it was. It basically unpacks the current value from any `base` object to make it the same as its python base counterpart.
 
 ### `_V(obj)`
- - does the opposite of `_O`. it will always output a `base.VectorType` instance given the input is an `base.iterable` or already a `base.VectorType` instance. returns an error if a `str` or `base.NumType` object is passed as `obj`.
+ - does the opposite of `_O`. it will always output a `base.VectorType` instance given the input is an `base.iterable` or already a `base.VectorType` instance. returns an error if a `str` or [`base.NumType`](https://github.com/will-roscoe/nbody/wiki/Base-Structures#custom-type-definitions) object is passed as `obj`.
 
 ### `typecheck(argtype)`
  - will raise an error if an item in argtype does not match up to its inputted type. 
