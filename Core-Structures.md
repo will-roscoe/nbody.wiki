@@ -1,25 +1,7 @@
+<p align="center">
+<img src='https://github.com/will-roscoe/nbody/assets/146133682/8f3f9cb4-f6c2-4b67-afe5-787c7d6268fd' width=70%/>
+</p>
 
-```mermaid
-flowchart
-subgraph Creating the Data
-subgraph bodies
-'BodyA'
-'BodyB'
-'BodyC'
-end
-
-planes -. create_plane() .-> Engine
-fields-. create_acceleration .-> Engine
-
-bodies -- attach_bodies() --> Engine
-
-Engine -- simulate() --> Engine
-end
-subgraph Visualising the Data
-Engine --sim.engine=Engine--> Visual
-Visual -.-> bodies -.-> Visual -. start() .-> OutputWindow -.-> Visual
-end
-```
 Above is a diagram representing how a set of 3 bodies' trajectories would be structured using `Body`, `Engine` and `mplVisual`. To make the animated output as efficient as possible we choose to simulate the objects in `Engine` before visualising it.
 
 
