@@ -38,6 +38,8 @@ This object is the representation of a single (solid) body with finite mass and 
 #### `_reinitialise(init_pos=None,init_vel=None)`
   - resets the body to an initial position and length, erasing all other datapoints for position, velocity and acceleration.
 
+#### `get_(ind=-1, plotskip=0, c_mass=None, engine=None)`
+   - <!--needs description-->
 ### Indexing
 - Supports numerical indexing but not slicing.
 
@@ -102,5 +104,97 @@ This object acts as the physics engine, and simulates the gravitational effects 
 
 ----
 
+## `core.mplVisual(engine,name='NBody Simulation (Matplotib)',show_info=False,show_grid=True,focus_body=None,do_picking=True,**kwargs)`
+Object that outputs a visual, animated plot of an `core.Engine` instance, and can be customized to users preferences.
+>[!NOTE]
+The `core.Engine` instance should already have computed a simulation before insterting into a `mplVisual` instance. 
+### Parameters
+|Parameter| Required |Type| Description|
+|---|---|---| ---|
+|`engine` | ✓ | `core.Engine` | engine containing the system that is to be visualized |
+|`name` | ✕ | `str` | identifying name of the visual instance. |
+|`show_info` | ✕ | `bool` | whether to show a description of live information of the `info_body`(Default: `focus_body`). Default: `False`.|
+|`show_grid` | ✕ | `bool` | whether to draw the grid and grid faces of the plot. Default:`True`.|
+|`focus_body` | ✕ | `core.Body` | body to keep in the center of the plot. If left as `None`, the plot will not center on a body. Default:`None`|
+|`do_picking` | ✕ | `bool` | whether to enable object picking, allowing a user to choose a `focus_body` by clicking on the object, or `info_body` by clicking on the label or legend item.|
+### `kwargs`
+|Parameter|Type|Default| Description|
+|---|---|---|---|
+|`step_skip_frames` | `int` |`1` | the step to iterate over of frames. reduces the amount of frames in the final visual, but speeds up the animation. |
+|`step_skip_points` | `int` | `1`| the step to iterate over of points. reduces the amount of points in each trail. eg: if `step_skip_frames=10`, and `step_skip_points=5`, each frame would contain 2 more points.| 
+|`fps` | `int` | `30`|framerate of the animation.|
+|`max_pts` | `int` |`None` |maximum amount of points in each trail to plot. will remove oldest points if `max_pts` is exceeded.|
+|`max_period` | `int` |`2` |maximum amount of periods for an object to draw until points are cut.|
+|||||
+|`vect_params` | `dict` |`{vel:False, acc:False, size:1}` | parameters to show acceleration and velocity vectors and a size scaling factor.|
+|`speed_control` | `bool` |`False` |whether to enable a slider in the visual to control the speed.|
+|`color_dict` | `dict` |`{line:'black', face:(0,0,0,0), bkgd:'white', text:'black'}` | color pallette used by the visual.|
+|`focus_range` | `base.Numtype` | `None`|range to plot the grid around, given `focus_body` is not `None`. if `None`, the visual will autoscale, based on the furthest object.|
+|`labelling_type` | `str` | `'legend'`|whether to use labels on objects or a legend. either `legend` or `labels`.|
+|`body_model` | `str` |`'dots'` |how to draw the objects. can be `surface` or `wireframe` for spherical surface or `dots` as markers.|
+|||||
+|`info_body` | `core.Body` |`focus_body` |initial object to show information for.|
+|`info_calc` | `bool` |`False` |whether to compute all info strings for objects for all frames prior to animation.|
+|`anim_cache` | `bool` |`False` |see `matplotlib.animation.FuncAnimation` parameter `cache`.|
+|||||
+|`is_running` | `bool` |`True` |value used to toggle animation using play/pause button in visual.|
+|||||
+|`fmt_params` | `dict` | `?`||
+|`file` | `str` |`None` |where to save the `mplVisual` object. if `None` then the object is not saved.|
+|`start_index` | `int` |`0` |index of bodies' data to begin animation at.|
 
-<!-- Add in mplVisual once completed.  -->
+### Usage
+#### `start(**viewparams)`
+   - function to start instances output window and animation. 
+   - `viewparams`: parameters to pass to `axes.view_init()`. initial viewing parameters as `elev`, `azim`, `roll`.
+
+### Internals
+below is a flowchart outlining the main internal structures of an `mplVisual` instance that come from the `matplotlib` library. you can use this to edit any parameters not defined already by an argument in `mplVisual` after it is initialised but before the `start()` function. all keyword arguments are stored as a dictionary as `self.args`.
+```mermaid
+flowchart RL
+    anim["`**self.anim**
+    *mpl.FuncAnimation*`"]
+    visual("`**self**
+    *mplVisual*`") 
+    fig("`**self.fig**
+    *mpl.figure*`")
+    ax("`**self.ax**
+    *mpl.Axes3D*`")
+    z_ax("`**self.zoom_ax**
+    *mpl.Axes*`")    
+    z_sl("`**self.zoom_slider**
+    *mpl.Slider*`") 
+    s_ax("`**self.spd_ax**
+    *mpl.Axes*`")
+    s_sl("`**self.speed_slider**
+    *mpl.Slider*`")
+    pl_ax("`**self.plpa_ax**
+    *mpl.Axes*`")  
+    pl_bt("`**self.playpause**
+    *mpl.Button*`")  
+    arts(("`**Plotted Artists**
+    *mpl.Line3D,
+    mpl.Surface3D,etc*`"))
+    xax("`*mpl.XAxis*`")
+    yax("`*mpl.YAxis*`")
+    zax("`*mpl.ZAxis*`")
+    xax & yax & zax --> ax
+    pl_bt --> pl_ax
+    s_sl --> s_ax
+    z_sl --> z_ax
+    fig --> visual
+    anim <--> visual
+    ax --> fig
+    z_ax --> fig
+    s_ax -.-> fig
+    pl_ax --> fig
+    arts  --> ax
+```
+## Creating a `core.Body` From a Text File
+<!--- description of body_from function and format of text file, see body.txt for example. -->
+### The `body_from()` Function
+
+### Using a Text File
+
+
+

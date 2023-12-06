@@ -1,4 +1,4 @@
-<!-- add description-->
+The classes and functions contained in `base`. These objects form the internals of the structures and functioning of the rest of the objects a user would interact with.
 ```mermaid
 
 classDiagram
