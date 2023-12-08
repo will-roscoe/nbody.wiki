@@ -1,3 +1,5 @@
+> [!WARNING]
+> This Wiki is not regularly updated. this page was last checked for accuracy on **8th December 2023**.
 <p align="center">
 <img src='https://github.com/will-roscoe/nbody/assets/146133682/8f3f9cb4-f6c2-4b67-afe5-787c7d6268fd' width=70%/>
 </p>

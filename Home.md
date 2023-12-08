@@ -2,19 +2,17 @@
 
 The goal of this project is to efficiently simulate the gravitational and kinetic interactions between physical objects and display them in a user friendly interface. The usage of this project is Object Oriented and mean't to be flexible and easy to use.
 > [!WARNING]
-> This Wiki is not regularly updated. this page was last checked for accuracy on **14th Nov 2023**.
+> This Wiki is not regularly updated. this page was last checked for accuracy on **8th December 2023**.
 ----
 ### Required Packages:
 
 `math`, `re`, `datetime`, `decimal` (Built in)
 
-`tqdm`, `numpy`, `matplotlib`, `cycler`, `astroquery`, `astropy`
+`tqdm`, `numpy`, `matplotlib`, `cycler`, `astroquery`, `astropy`, `pint`
  
 `scipy` is recommended but optional.
 
 ----
->[!CAUTION]
-> Known Outdated Information
 ## Overview
 There are 3 main objects which a user would interact with while creating a simulation, these are:
 *  ### [**`Body`**]() : Representation of a physical object
@@ -33,27 +31,28 @@ There are 3 main objects which a user would interact with while creating a simul
 >* Here we create an array of our objects as Body instances, containing their unique position and velocity at the start of the simulation, and each has a radius of 0.1 and is assigned a name and color.
 
 >```python
->engine = PhysEngine(dt=0.01)
+>engine = Engine(dt=0.01)
 >engine.attach_bodies(balls)
+>engine.do_bodygravity, engine.do_fieldgravity = False, False
 >```
 >* We then initialise a Physics Engine instance with a time interval of 0.01 seconds and put the `bodies` array into the engine.
 
 >```python
 >((engine.create_plane(ax, num) for num in (-1.2, 1.2)) for ax in ('x', 'y', 'z'))
 >```
->* After that we have generate 6 planes using `PhysEngine().create_plane()` to act as the sides to our box. each side is 1.2 (metres) from the origin.
+>* After that we have generate 6 planes using `Engine().create_plane()` to act as the sides to our box. each side is 1.2 (metres) from the origin.
 
 >```python
->sim = Simulation(name='Balls in a Box', autoscale=False, focus_body=None, focus_range=1.2, body_model='surface')
+>sim = mplVisual(name='Balls in a Box', autoscale=False, focus_body=None, focus_range=1.2, body_model='surface', eval_length=10000, fps=30, frameskip=10, plotskip=10)
 >```
 >* Next we initialise a Simulation instance, which holds the name of the simulation and several parameters pertaining to the style and type of output you will get:
->    * `focus_range=2.2` sets the axes to 1.2, meaning that the axes will only extend to the box.
+>    * `focus_range=1.2` sets the axes to 1.2, meaning that the axes will only extend to the box.
 >    * `body_model='surface'` makes the simulation render a spherical surface with the body radius.
 
 >```python
->sim.start(eval_length=10000, fps=30, frameskip=10, plotskip=10)
+>sim.start()
 >```
->* Lastly we start the simulation by `Simulation().start()`. the arguments of this function define the amount of intervals to evaluate, the speed of the animation and the intervals controlling which frames and points to drop, i.e, `frameskip=2` would drop every second frame so the outputted animation would be 2 times faster.
+>* Lastly we start the simulation by `mplVisual().start()`. the arguments of this function define the amount of intervals to evaluate, the speed of the animation and the intervals controlling which frames and points to drop, i.e, `frameskip=2` would drop every second frame so the outputted animation would be 2 times faster.
 
 <details>
 <summary><strong>Screenshot of Output:</strong></summary>
@@ -68,7 +67,7 @@ There are 3 main objects which a user would interact with while creating a simul
 balls = (Body(3,(0,-1,1),(0,0.6,-0.01), 0.1, identity='ball1', color='yellow'),
          Body(3,(0,1,0),(0.2,-0.5,-0.5), 0.1, identity='ball2', color='magenta'),
          Body(3,(1,0,0),(-0.2,0.1,0.1), 0.1, identity='ball3', color = 'orange'),
-         Body(3,(0,-1,0),(-0.6,0.05,1), 0.1, identity='ball4', color='gold')
+         Body(3,(0,-1,0),(-0.6,0.05,1), 0.1, identity='ball4', color='gold'))
 engine = PhysEngine(dt=0.01)
 engine.attach_bodies(balls)
 ((engine.create_plane(ax, num) for num in (-1.2, 1.2)) for ax in ('x', 'y', 'z'))

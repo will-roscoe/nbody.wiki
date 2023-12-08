@@ -2,7 +2,7 @@
 I have implemented part of the `astroquery` module to easily make simulations of objects on the JPL Horizons System, using `GET`/`POST` URL encoded requests. I have restricted the inputs to standardise the output for use in this project, but you should be able to get any body listed on the JPL Horizons System fairly easily.
 
 > [!NOTE]
-> This page of the wiki is completely up to date.
+> The content on this page is unlikely to change and is stable.
 
 ## `horizons_query()`
 Returns attributes from a single search query, i.e, 'Sun'.

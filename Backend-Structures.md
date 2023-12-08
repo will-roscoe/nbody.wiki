@@ -1,4 +1,6 @@
 The classes and functions contained in `base`. These objects form the internals of the structures and functioning of the rest of the objects a user would interact with.
+> [!WARNING]
+> This Wiki is not regularly updated. this page was last checked for accuracy on **8th December 2023**.
 ```mermaid
 
 classDiagram
