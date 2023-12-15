@@ -4,7 +4,7 @@
 <img src='https://github.com/will-roscoe/nbody/assets/146133682/8f3f9cb4-f6c2-4b67-afe5-787c7d6268fd' width=70%/>
 </p>
 
-Above is a diagram representing how a set of 3 bodies' trajectories would be structured using `Body`, `Engine` and `mplVisual`. To make the animated output as efficient as possible we choose to simulate the objects in `Engine` before visualising it.
+Above is a diagram representing how a set of 3 bodies' trajectories would be structured using `Body`, `Engine` and `MPLVisual`. To make the animated output as efficient as possible we choose to simulate the objects in `Engine` before visualising it.
 
 
 
@@ -40,8 +40,8 @@ This object is the representation of a single (solid) body with finite mass and 
 #### `_reinitialise(init_pos=None,init_vel=None)`
   - resets the body to an initial position and length, erasing all other datapoints for position, velocity and acceleration.
 
-#### `get_(ind=-1, plotskip=0, c_mass=None, engine=None)`
-   - <!--needs description-->
+#### `get_(item, ind=-1, plotskip=0, c_mass=None, engine=None)`
+   - calculates and returns a physical quantity of the `Body` object. either `period`, `sma`(semi major axis), or `ke` (kinetic energy). 
 ### Indexing
 - Supports numerical indexing but not slicing.
 
@@ -106,10 +106,10 @@ This object acts as the physics engine, and simulates the gravitational effects 
 
 ----
 
-## `core.mplVisual(engine,name='NBody Simulation (Matplotib)',show_info=False,show_grid=True,focus_body=None,do_picking=True,**kwargs)`
+## `core.MPLVisual(engine,name='NBody Simulation (Matplotib)',show_info=False,show_grid=True,focus_body=None,do_picking=True,**kwargs)`
 Object that outputs a visual, animated plot of an `core.Engine` instance, and can be customized to users preferences.
 >[!NOTE]
-The `core.Engine` instance should already have computed a simulation before insterting into a `mplVisual` instance. 
+The `core.Engine` instance should already have computed a simulation before insterting into a `MPLVisual` instance. 
 ### Parameters
 |Parameter| Required |Type| Description|
 |---|---|---| ---|
@@ -141,7 +141,7 @@ The `core.Engine` instance should already have computed a simulation before inst
 |||||
 |`is_running` | `bool` |`True` |value used to toggle animation using play/pause button in visual.|
 |||||
-|`fmt_params` | `dict` | `?`||
+|`fmt_params` | `dict` | see docstring|dictionary sent to the `Formatter` object to deal with the info output.|
 |`file` | `str` |`None` |where to save the `mplVisual` object. if `None` then the object is not saved.|
 |`start_index` | `int` |`0` |index of bodies' data to begin animation at.|
 
@@ -151,13 +151,13 @@ The `core.Engine` instance should already have computed a simulation before inst
    - `viewparams`: parameters to pass to `axes.view_init()`. initial viewing parameters as `elev`, `azim`, `roll`.
 
 ### Internals
-below is a flowchart outlining the main internal structures of an `mplVisual` instance that come from the `matplotlib` library. you can use this to edit any parameters not defined already by an argument in `mplVisual` after it is initialised but before the `start()` function. all keyword arguments are stored as a dictionary as `self.args`.
+below is a flowchart outlining the main internal structures of an `MPLVisual` instance that come from the `matplotlib` library. you can use this to edit any parameters not defined already by an argument in `MPLVisual` after it is initialised but before the `start()` function. all keyword arguments are stored as a dictionary as `self.args`.
 ```mermaid
 flowchart RL
     anim["`**self.anim**
     *mpl.FuncAnimation*`"]
     visual("`**self**
-    *mplVisual*`") 
+    *MPLVisual*`") 
     fig("`**self.fig**
     *mpl.figure*`")
     ax("`**self.ax**
@@ -192,11 +192,8 @@ flowchart RL
     pl_ax --> fig
     arts  --> ax
 ```
-## Creating a `core.Body` From a Text File
-<!--- description of body_from function and format of text file, see body.txt for example. -->
-### The `body_from()` Function
 
-### Using a Text File
+
 
 
 

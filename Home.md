@@ -6,18 +6,22 @@ The goal of this project is to efficiently simulate the gravitational and kineti
 ----
 ### Required Packages:
 
-`math`, `re`, `datetime`, `decimal` (Built in)
+`math`, `re`, `datetime`, `decimal`,  (Built in)
 
-`tqdm`, `numpy`, `matplotlib`, `cycler`, `astroquery`, `astropy`, `pint`
+`tqdm`, `numpy`, `matplotlib`, `astroquery`,`astropy`, `pint`, `mpmath`, `pandas`,
+
+`pytest` is in requirements for testing purposes
  
 `scipy` is recommended but optional.
+
+`gmpy2` is a requirement but can be excluded, note this will severely decrease efficiency of non float calculations using `mpmath`.
 
 ----
 ## Overview
 There are 3 main objects which a user would interact with while creating a simulation, these are:
 *  ### [**`Body`**]() : Representation of a physical object
 *  ### [**`Engine`**]() : Representation of a system of `Body` objects and comuputes the physics.
-*  ### [**`Simulation`**]() : Controls the output and the runtime of a `PhysEngine` object.
+*  ### [**`MPLVisual`**]() : Controls the output and the runtime of a `Engine` object.
 
 <h2> A typical script to simulate a box with 4 balls:</h2>
 
@@ -43,7 +47,7 @@ There are 3 main objects which a user would interact with while creating a simul
 >* After that we have generate 6 planes using `Engine().create_plane()` to act as the sides to our box. each side is 1.2 (metres) from the origin.
 
 >```python
->sim = mplVisual(name='Balls in a Box', autoscale=False, focus_body=None, focus_range=1.2, body_model='surface', eval_length=10000, fps=30, frameskip=10, plotskip=10)
+>sim = MPLVisual(name='Balls in a Box', autoscale=False, focus_body=None, focus_range=1.2, body_model='surface', eval_length=10000, fps=30, frameskip=10, plotskip=10)
 >```
 >* Next we initialise a Simulation instance, which holds the name of the simulation and several parameters pertaining to the style and type of output you will get:
 >    * `focus_range=1.2` sets the axes to 1.2, meaning that the axes will only extend to the box.
@@ -52,7 +56,7 @@ There are 3 main objects which a user would interact with while creating a simul
 >```python
 >sim.start()
 >```
->* Lastly we start the simulation by `mplVisual().start()`. the arguments of this function define the amount of intervals to evaluate, the speed of the animation and the intervals controlling which frames and points to drop, i.e, `frameskip=2` would drop every second frame so the outputted animation would be 2 times faster.
+>* Lastly we start the simulation by `MPLVisual().start()`. the arguments of this function define the amount of intervals to evaluate, the speed of the animation and the intervals controlling which frames and points to drop, i.e, `frameskip=2` would drop every second frame so the outputted animation would be 2 times faster.
 
 <details>
 <summary><strong>Screenshot of Output:</strong></summary>
@@ -68,10 +72,10 @@ balls = (Body(3,(0,-1,1),(0,0.6,-0.01), 0.1, identity='ball1', color='yellow'),
          Body(3,(0,1,0),(0.2,-0.5,-0.5), 0.1, identity='ball2', color='magenta'),
          Body(3,(1,0,0),(-0.2,0.1,0.1), 0.1, identity='ball3', color = 'orange'),
          Body(3,(0,-1,0),(-0.6,0.05,1), 0.1, identity='ball4', color='gold'))
-engine = PhysEngine(dt=0.01)
+engine = Engine(dt=0.01)
 engine.attach_bodies(balls)
 ((engine.create_plane(ax, num) for num in (-1.2, 1.2)) for ax in ('x', 'y', 'z'))
-sim = Simulation(name='Balls in a Box', autoscale=False, focus_body=None, focus_range=1.2, body_model='surface')
+sim = MPLVisual(name='Balls in a Box', autoscale=False, focus_body=None, focus_range=1.2, body_model='surface')
 sim.start(eval_length=10000, fps=30, frameskip=10, plotskip=10)
 ```
 
