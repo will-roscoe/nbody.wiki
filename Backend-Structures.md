@@ -53,6 +53,8 @@ Above is a figure visualising how the structure of the `core` class [`Body`](htt
 
 Each `base.HistoricVector` instance is effectively comprised of 3 `base.HistoricVariable` instances, representing the components of the vector. The classes have solely been built for use in a 3D instance, but you may be able to use 2 dimensions inefficiently.
 
+Arithmetic Functions for each of the object types all produce instances of `Variable` or `Vector` as the output except for magnitude.
+
 
 ----
 

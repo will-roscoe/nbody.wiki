@@ -3,7 +3,8 @@ This page covers the following remaining miscellaneous objects and functions in 
 - `io` functions:
    * Structure of data files
    * `obj_from()` - Importing data
-   * `export_data()` - Exporting Objects
+   * `export_obj()` - Exporting Objects
+   * the `math_conf` object and global math operations
 > [!WARNING]
 > This Wiki is not regularly updated. this page was last checked for accuracy on **8th December 2023**.
 ----
@@ -112,10 +113,12 @@ a definition of a body begins with an identifier prefixed with an asterisk and a
 {parameters}
 ]
 ```
-the following parameters can be defined for a Body:
-```python
-name[id, identity], mass, radius, position[pos], velocity[vel], color[colour], bounce.
-# items in sq. brackets are alternative options.
+the following parameters can be defined for a `Body`:
+```
+name[id, identity], mass, radius, 
+position[pos], velocity[vel], 
+color[colour], bounce.
+# items in sq. brackets are alternative names.
 ```
 #### A Set of Positions
 it is possible to pass a set of positions to create a body with past data as shown below:
@@ -184,3 +187,5 @@ Function to extract data from an object to a text file and optionally a csv per 
 - `csvs` : whether or not to export full pos, vel and acc data to a csv as well.
 #### Returns
 - `None`
+## the `math_conf` object and arithmetic in `nbody`.
+To allow for usage of semi arbitrary number types for the purpose of using a more accurate system than floating points, you can find a `math_conf` object in the `base` module of this project. it is easy to change the numeric type by using `math_conf.change(type)` or simply editing the `MATHTYPE` file in the project files. Fully Supported options are `float`, `mp` (arbitrary precision) and `fp`(fast low-precision). The latter of the two use the `mpmath` module and are supported by `gmpy2` for better performance. in the case that other types do not work, you can use a dictionary input instead (see `/tools/_config.py`).
