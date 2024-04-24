@@ -3,6 +3,9 @@
 The goal of this project is to efficiently simulate the gravitational and kinetic interactions between physical objects and display them in a user friendly interface. The usage of this project is Object Oriented and mean't to be flexible and easy to use.
 > [!WARNING]
 > This Wiki is not regularly updated. this page was last checked for accuracy on **8th December 2023**.
+
+>[!NOTE]
+> This Wiki is updated for v2.0 of the Project. To access this, please go to the `main` branch.
 ----
 ### Required Packages:
 
