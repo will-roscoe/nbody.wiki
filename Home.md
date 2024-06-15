@@ -5,7 +5,7 @@ The goal of this project is to efficiently simulate the gravitational and kineti
 > This Wiki is not regularly updated. this page was last checked for accuracy on **8th December 2023**.
 
 >[!NOTE]
-> This Wiki is updated for v2.0 of the Project. To access this, please go to the `main` branch.
+> This Wiki is updated for v2.0 of the Project. To access this, please go to the `main` branch. v3.0 will be targetting optimization and will be a lot more specific in usage and will aim to utilise multiprocessing and Barnes-Hut Algorithm.
 ----
 ### Required Packages:
 
